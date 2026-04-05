@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help &amp; Support – StellarVision</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #F0EFF8;
+      color: #1A1A2E;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #5B4FE8 0%, #4338CA 100%);
+      color: #fff;
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+    header .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 6px; }
+    header .logo span { opacity: 0.75; }
+    header h1 { font-size: 22px; font-weight: 600; opacity: 0.92; margin-bottom: 8px; }
+    header p  { font-size: 13px; opacity: 0.7; }
+
+    .search-bar {
+      max-width: 500px;
+      margin: -20px auto 0;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+    .search-bar input {
+      width: 100%;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 15px;
+      box-shadow: 0 4px 20px rgba(91,79,232,0.2);
+      outline: none;
+      color: #1A1A2E;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5B4FE8;
+      margin: 32px 0 12px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 0;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(91,79,232,0.07);
+      overflow: hidden;
+    }
+
+    /* Quick links */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .quick-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(91,79,232,0.07);
+      text-decoration: none;
+      color: #1A1A2E;
+      transition: transform 0.15s;
+    }
+    .quick-card:active { transform: scale(0.97); }
+    .quick-card .icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .quick-card .label { font-size: 14px; font-weight: 600; }
+    .quick-card .sub   { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+
+    /* FAQ accordion */
+    details {
+      border-bottom: 1px solid #F0EFF8;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1A1A2E;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 22px;
+      color: #5B4FE8;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-body {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      color: #475569;
+    }
+    .faq-body p { margin-bottom: 8px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    .faq-body ol, .faq-body ul { padding-left: 20px; }
+    .faq-body li { margin-bottom: 6px; }
+
+    /* Steps */
+    .step-list { padding: 0; list-style: none; }
+    .step-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 20px;
+      border-bottom: 1px solid #F0EFF8;
+    }
+    .step-list li:last-child { border-bottom: none; }
+    .step-num {
+      background: #E8E6FF;
+      color: #5B4FE8;
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text strong { display: block; font-size: 15px; color: #1A1A2E; margin-bottom: 2px; }
+    .step-text span   { font-size: 14px; color: #475569; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(91,79,232,0.07);
+      text-decoration: none;
+    }
+    .contact-card .icon { font-size: 26px; margin-bottom: 8px; }
+    .contact-card .label { font-size: 14px; font-weight: 700; color: #1A1A2E; }
+    .contact-card .sub   { font-size: 12px; color: #5B4FE8; margin-top: 2px; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #5B4FE8 0%, #4338CA 100%);
+      border-radius: 16px;
+      padding: 28px 24px;
+      color: #fff;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .cta-box h3 { font-size: 18px; margin-bottom: 8px; }
+    .cta-box p  { color: rgba(255,255,255,0.8); margin-bottom: 16px; font-size: 14px; }
+    .cta-box a  {
+      display: inline-block;
+      background: #fff;
+      color: #5B4FE8;
+      border-radius: 50px;
+      padding: 10px 28px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #94A3B8;
+      padding: 24px;
+    }
+
+    @media (max-width: 480px) {
+      .quick-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Stellar<span>Vision</span></div>
+  <h1>Help &amp; Support</h1>
+  <p>Find answers, set up your cameras, and get in touch</p>
+</header>
+
+<div class="search-bar">
+  <input type="text" placeholder="Search for help…" />
+</div>
+
+<main>
+
+  <!-- Quick links -->
+  <p class="section-title">Quick Help</p>
+  <div class="quick-grid">
+    <a class="quick-card" href="#getting-started">
+      <div class="icon">🚀</div>
+      <div class="label">Getting Started</div>
+      <div class="sub">New to StellarVision?</div>
+    </a>
+    <a class="quick-card" href="#camera-setup">
+      <div class="icon">📷</div>
+      <div class="label">Camera Setup</div>
+      <div class="sub">Connect your cameras</div>
+    </a>
+    <a class="quick-card" href="#account">
+      <div class="icon">👤</div>
+      <div class="label">Account</div>
+      <div class="sub">Login, password &amp; profile</div>
+    </a>
+    <a class="quick-card" href="#troubleshooting">
+      <div class="icon">🔧</div>
+      <div class="label">Troubleshooting</div>
+      <div class="sub">Fix common issues</div>
+    </a>
+  </div>
+
+  <!-- Getting Started -->
+  <p class="section-title" id="getting-started">Getting Started</p>
+  <div class="card">
+    <ul class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>Create an account</strong>
+          <span>Sign up with your email, or use Google / Apple Sign-In for a faster setup.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Connect a camera provider</strong>
+          <span>Tap the + button on the home screen and select your provider (Vivint supported; Ring and Arlo coming soon).</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Enter your provider credentials</strong>
+          <span>Use your existing Vivint account email and password. If MFA is enabled, enter the 6-digit OTP sent to your device.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>Name your camera</strong>
+          <span>Give each camera a recognisable name (e.g. "Front Door") and save it to your feed.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-text">
+          <strong>Watch your live feeds</strong>
+          <span>Tap any camera card on the home screen to view a live stream. Tap multiple cameras to open the multi-cam grid view.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Camera Setup FAQ -->
+  <p class="section-title" id="camera-setup">Camera Setup</p>
+  <div class="card">
+    <details>
+      <summary>Which camera providers are supported?</summary>
+      <div class="faq-body">
+        <p>Currently, <strong>Vivint</strong> is the only supported provider. Ring and Arlo support is coming soon and will appear as active options in a future update.</p>
+      </div>
+    </details>
+    <details>
+      <summary>What is an RTSP URL?</summary>
+      <div class="faq-body">
+        <p>RTSP (Real-Time Streaming Protocol) is a network protocol used to stream live video from your cameras. StellarVision fetches these URLs automatically after you log in with your provider credentials — you don't need to find or enter them manually.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Can I add more than one camera?</summary>
+      <div class="faq-body">
+        <p>Yes. You can add multiple cameras from the same provider. Each camera appears as a separate card on the home screen. Tap the + button and repeat the connection process to add more.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I delete a camera?</summary>
+      <div class="faq-body">
+        <p>Long-press a camera card on the home screen to reveal the delete option, then confirm removal. This removes it from your StellarVision account only — it does not affect your physical camera or provider account.</p>
+      </div>
+    </details>
+    <details>
+      <summary>My camera feed is not loading. What should I do?</summary>
+      <div class="faq-body">
+        <ol>
+          <li>Check your internet connection — both your phone and the camera need to be online.</li>
+          <li>Ensure your camera provider account is active and not suspended.</li>
+          <li>Try pulling down to refresh the home screen.</li>
+          <li>Delete the camera and reconnect it using the + button.</li>
+          <li>If the issue persists, contact support below.</li>
+        </ol>
+      </div>
+    </details>
+  </div>
+
+  <!-- Account FAQ -->
+  <p class="section-title" id="account">Account</p>
+  <div class="card">
+    <details>
+      <summary>How do I reset my password?</summary>
+      <div class="faq-body">
+        <p>On the login screen, tap <strong>Forgot Password</strong>, enter your registered email address, and we'll send you a reset link. Check your spam folder if it doesn't arrive within a few minutes.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Can I sign in with Google or Apple?</summary>
+      <div class="faq-body">
+        <p>Yes. On the login screen, tap the <strong>Google</strong> or <strong>Apple</strong> icon to sign in with your existing account. No password needed.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I update my profile name or email?</summary>
+      <div class="faq-body">
+        <p>Profile editing is not currently available in-app. To update your details, please contact support and we'll assist you manually.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I delete my account?</summary>
+      <div class="faq-body">
+        <p>To permanently delete your account and all associated data, please contact us at <strong>support@stellarvision.live</strong> with the subject "Delete My Account". We will process your request within 7 business days.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Troubleshooting -->
+  <p class="section-title" id="troubleshooting">Troubleshooting</p>
+  <div class="card">
+    <details>
+      <summary>The app is crashing or freezing</summary>
+      <div class="faq-body">
+        <ol>
+          <li>Force-close the app and reopen it.</li>
+          <li>Restart your device.</li>
+          <li>Check for an app update in the Play Store or App Store.</li>
+          <li>Reinstall the app (your camera feeds are saved to the cloud and will reappear on login).</li>
+        </ol>
+      </div>
+    </details>
+    <details>
+      <summary>I'm not receiving the OTP</summary>
+      <div class="faq-body">
+        <p>The OTP is sent by your camera provider (e.g. Vivint), not by StellarVision. Check:</p>
+        <ul>
+          <li>Your phone has a signal / internet connection</li>
+          <li>The phone number or email on your provider account is correct</li>
+          <li>Your SMS inbox is not full</li>
+        </ul>
+        <p>Tap <strong>Resend</strong> on the OTP screen to request a new code.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Settings shows "User" instead of my name</summary>
+      <div class="faq-body">
+        <p>This can happen on first login before your profile syncs. Pull down to refresh the settings screen, or close and reopen the app. Your name should appear within a few seconds once the sync completes.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Google or Apple sign-in is not working</summary>
+      <div class="faq-body">
+        <ul>
+          <li>Ensure you have a stable internet connection.</li>
+          <li>Make sure Google Play Services is up to date (for Google Sign-In).</li>
+          <li>Try signing out of all Google/Apple accounts on your device and signing back in.</li>
+          <li>If the issue persists, use email/password login instead and contact support.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- Contact -->
+  <p class="section-title">Contact Us</p>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:support@stellarvision.live">
+      <div class="icon">✉️</div>
+      <div class="label">Email Support</div>
+      <div class="sub">support@stellarvision.live</div>
+    </a>
+    <a class="contact-card" href="mailto:support@stellarvision.live?subject=Bug Report">
+      <div class="icon">🐛</div>
+      <div class="label">Report a Bug</div>
+      <div class="sub">Help us improve</div>
+    </a>
+  </div>
+
+  <div class="cta-box">
+    <h3>Still need help?</h3>
+    <p>Our support team typically responds within 24 hours on business days.</p>
+    <a href="mailto:support@stellarvision.live">Send a Message</a>
+  </div>
+
+</main>
+
+<footer>
+  &copy; 2026 StellarVision. All rights reserved. &nbsp;·&nbsp;
+  <a href="privacy.html" style="color:#5B4FE8; text-decoration:none;">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
