@@ -12,6 +12,7 @@
       background: #F0EFF8;
       color: #1A1A2E;
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
     header {
@@ -29,19 +30,19 @@
     main {
       max-width: 760px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 32px 16px 64px;
     }
 
     .card {
       background: #fff;
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 24px 20px;
       margin-bottom: 16px;
       box-shadow: 0 2px 12px rgba(91,79,232,0.07);
     }
 
     h2 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: #5B4FE8;
       margin-bottom: 12px;
@@ -54,6 +55,7 @@
       color: #5B4FE8;
       border-radius: 50%;
       width: 28px; height: 28px;
+      min-width: 28px;
       display: flex; align-items: center; justify-content: center;
       font-size: 13px; font-weight: 800; flex-shrink: 0;
     }
@@ -63,6 +65,8 @@
 
     ul { padding-left: 20px; margin-bottom: 10px; }
     ul li { font-size: 15px; color: #475569; margin-bottom: 6px; }
+
+    a { word-break: break-all; }
 
     .highlight {
       background: #E8E6FF;
@@ -86,15 +90,17 @@
       margin: 2px 4px 2px 0;
     }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th { background: #E8E6FF; color: #4338CA; font-size: 13px; padding: 10px 12px; text-align: left; }
-    td { padding: 10px 12px; font-size: 14px; color: #475569; border-bottom: 1px solid #F0EFF8; }
+    /* Responsive table */
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; min-width: 420px; }
+    th { background: #E8E6FF; color: #4338CA; font-size: 13px; padding: 10px 12px; text-align: left; white-space: nowrap; }
+    td { padding: 10px 12px; font-size: 14px; color: #475569; border-bottom: 1px solid #F0EFF8; vertical-align: top; }
     tr:last-child td { border-bottom: none; }
 
     .contact-box {
       background: linear-gradient(135deg, #5B4FE8 0%, #4338CA 100%);
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 28px 20px;
       color: #fff;
       text-align: center;
       margin-top: 24px;
@@ -106,17 +112,32 @@
       background: #fff;
       color: #5B4FE8;
       border-radius: 50px;
-      padding: 10px 28px;
+      padding: 12px 32px;
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
+      min-height: 48px;
+      line-height: 1.4;
     }
 
     footer {
       text-align: center;
       font-size: 13px;
       color: #94A3B8;
-      padding: 24px;
+      padding: 24px 16px;
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 36px 16px 28px; }
+      header .logo { font-size: 24px; }
+      header h1 { font-size: 19px; }
+      .card { padding: 18px 14px; border-radius: 12px; }
+      h2 { font-size: 15px; }
+      p, ul li { font-size: 14px; }
+      .highlight { font-size: 13px; }
+      td, th { font-size: 13px; padding: 8px 10px; }
+      .contact-box { padding: 24px 16px; }
+      .contact-box h3 { font-size: 16px; }
     }
   </style>
 </head>
@@ -139,14 +160,14 @@
   <div class="card">
     <h2><span class="num">1</span> Information We Collect</h2>
     <p>We collect only the information needed to provide the StellarVision service:</p>
-    <table>
+    <div class="table-scroll"><table>
       <tr><th>Data type</th><th>Examples</th><th>Source</th></tr>
       <tr><td><strong>Account info</strong></td><td>Full name, email address</td><td>You provide at registration</td></tr>
       <tr><td><strong>Authentication tokens</strong></td><td>Google / Apple Sign-In tokens</td><td>Google, Apple via OAuth</td></tr>
       <tr><td><strong>Camera feed data</strong></td><td>RTSP stream URLs, camera names, provider name</td><td>You provide during camera setup</td></tr>
       <tr><td><strong>Usage data</strong></td><td>App crashes, feature usage (anonymised)</td><td>Firebase Analytics / Crashlytics</td></tr>
       <tr><td><strong>Device info</strong></td><td>OS version, device model</td><td>Collected automatically</td></tr>
-    </table>
+    </table></div>
     <p style="margin-top:12px">We do <strong>not</strong> record, store, or transmit your camera video streams. RTSP URLs are stored solely to reconnect your camera on future sessions.</p>
   </div>
 
